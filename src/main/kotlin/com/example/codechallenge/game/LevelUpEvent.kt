@@ -1,4 +1,4 @@
-package com.example.codechallenge.models
+package com.example.codechallenge.game
 
 import org.bson.types.ObjectId
 
