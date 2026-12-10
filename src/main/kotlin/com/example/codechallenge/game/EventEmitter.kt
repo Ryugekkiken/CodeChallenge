@@ -1,7 +1,7 @@
-package com.example.codechallenge.events
+package com.example.codechallenge.game
 
-import com.example.codechallenge.models.Item
-import com.example.codechallenge.models.LevelUpEvent
+import com.example.codechallenge.game.Item
+import com.example.codechallenge.game.LevelUpEvent
 import org.bson.types.ObjectId
 import org.springframework.context.ApplicationEventPublisher
 import org.springframework.stereotype.Component
@@ -13,6 +13,6 @@ class EventEmitter(private val eventPublisher: ApplicationEventPublisher) {
     }
 
     fun playerAcquiredItem(userId: ObjectId, item: Item) {
-        eventPublisher.publishEvent()
+        eventPublisher.publishEvent(ItemPickupEvent(userId = userId, itemName = item.name))
     }
 }

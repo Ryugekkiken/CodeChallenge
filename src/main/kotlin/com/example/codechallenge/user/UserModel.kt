@@ -1,5 +1,8 @@
-package com.example.codechallenge.models
+package com.example.codechallenge.user
 
+import com.example.codechallenge.game.Item
+import com.example.codechallenge.social.Follower
+import com.example.codechallenge.social.Friend
 import org.bson.types.ObjectId
 import org.springframework.data.annotation.Id
 import org.springframework.data.mongodb.core.mapping.Document

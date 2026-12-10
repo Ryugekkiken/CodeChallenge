@@ -1,6 +1,6 @@
-package com.example.codechallenge.repository
+package com.example.codechallenge.notification.application.port
 
-import com.example.codechallenge.models.Preference
+import com.example.codechallenge.notification.domain.Preference
 import org.bson.types.ObjectId
 import org.springframework.stereotype.Repository
 

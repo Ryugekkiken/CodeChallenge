@@ -1,4 +1,4 @@
-package com.example.codechallenge.models
+package com.example.codechallenge.notification.domain
 
 import org.bson.types.ObjectId
 
