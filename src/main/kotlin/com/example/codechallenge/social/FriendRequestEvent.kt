@@ -4,6 +4,6 @@ import org.bson.types.ObjectId
 
 data class FriendRequestEvent(
     val userId: ObjectId,
-    val friendUserId: ObjectId,
+    val friendUsername: String,
     val message: String
 )
