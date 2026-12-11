@@ -1,11 +1,9 @@
 package com.example.codechallenge.notification.application.port
 
-import com.example.codechallenge.notification.domain.Preference
+import com.example.codechallenge.notification.domain.PreferenceType
 import org.bson.types.ObjectId
-import org.springframework.stereotype.Repository
 
-@Repository
 interface PreferenceRepository {
-    fun isEnabled(userId: ObjectId, preferenceType: Preference): Boolean
-    fun updatePreferenceState(preference: Preference, value: Boolean)
+    fun isEnabled(userId: ObjectId, preferenceType: PreferenceType): Boolean
+    fun updatePreferenceState(userId: ObjectId, preferenceType: PreferenceType, enabled: Boolean)
 }
