@@ -8,7 +8,7 @@ import org.springframework.data.annotation.Id
 import org.springframework.data.mongodb.core.mapping.Document
 
 @Document("users")
-data class UserModel(
+data class User(
     @Id val userId: ObjectId = ObjectId(),
     val username: String,
     val hashedPassword: String,
