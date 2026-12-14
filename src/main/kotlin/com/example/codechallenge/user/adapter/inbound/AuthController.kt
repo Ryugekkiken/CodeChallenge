@@ -1,6 +1,7 @@
 package com.example.codechallenge.user.adapter.inbound
 
 import com.example.codechallenge.user.application.UserService
+import com.example.codechallenge.user.application.port.TokenService
 import org.springframework.http.HttpStatus
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestBody
@@ -11,7 +12,7 @@ import org.springframework.web.server.ResponseStatusException
 
 @RestController
 @RequestMapping("/auth")
-class AuthController(private val userService: UserService) {
+class AuthController(private val userService: UserService, private val tokenService: TokenService) {
 
     @PostMapping("/register")
     @ResponseStatus(HttpStatus.CREATED)
@@ -25,10 +26,10 @@ class AuthController(private val userService: UserService) {
     }
 
     @PostMapping("/login")
-    fun login(@RequestBody request: CredentialsRequest): UserResponse {
+    fun login(@RequestBody request: CredentialsRequest): TokenResponse {
         val user = userService.authenticate(request.username, request.password) ?: throw ResponseStatusException(
             HttpStatus.UNAUTHORIZED
         )
-        return UserResponse(user.userId.toHexString(), user.username)
+        return TokenResponse(tokenService.createToken(user.userId))
     }
 }
