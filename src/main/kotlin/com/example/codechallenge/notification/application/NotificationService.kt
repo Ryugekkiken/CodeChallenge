@@ -27,6 +27,9 @@ class NotificationService(
         else sender.send(Notification(userId, text))
     }
 
+    fun setPreference(userId: ObjectId, type: PreferenceType, enabled: Boolean) =
+        preferences.updatePreferenceState(userId, type, enabled)
+
     @EventListener
     fun onLevelUpEvent(event: LevelUpEvent) {
         notify(
