@@ -30,14 +30,8 @@ class NotificationService(
     fun setPreference(userId: ObjectId, type: PreferenceType, enabled: Boolean) =
         preferences.updatePreferenceState(userId, type, enabled)
 
-    @EventListener
-    fun onLevelUpEvent(event: LevelUpEvent) {
-        notify(
-            userId = event.userId,
-            type = PreferenceType.GAME,
-            text = messages.get("notification.level-up", event.level)
-        )
-    }
+    fun levelUp(userId: ObjectId, level: Int) =
+        notify(userId, PreferenceType.GAME, messages.get("notification.level-up", level))
 
     @EventListener
     fun onItemAcquiredEvent(event: ItemPickupEvent) {
