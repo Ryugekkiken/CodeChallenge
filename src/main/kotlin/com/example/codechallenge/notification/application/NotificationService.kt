@@ -1,18 +1,11 @@
 package com.example.codechallenge.notification.application
 
-import com.example.codechallenge.game.ChallengeCompletedEvent
-import com.example.codechallenge.game.ItemPickupEvent
 import com.example.codechallenge.notification.application.port.NotificationSender
-import com.example.codechallenge.game.LevelUpEvent
 import com.example.codechallenge.notification.application.port.MessageProvider
 import com.example.codechallenge.notification.application.port.PreferenceRepository
 import com.example.codechallenge.notification.domain.Notification
 import com.example.codechallenge.notification.domain.PreferenceType
-import com.example.codechallenge.social.FriendAcceptedEvent
-import com.example.codechallenge.social.FriendRequestEvent
-import com.example.codechallenge.social.NewFollowerEvent
 import org.bson.types.ObjectId
-import org.springframework.context.event.EventListener
 import org.springframework.stereotype.Service
 
 @Service
@@ -30,57 +23,21 @@ class NotificationService(
     fun setPreference(userId: ObjectId, type: PreferenceType, enabled: Boolean) =
         preferences.updatePreferenceState(userId, type, enabled)
 
-    @EventListener
-    fun onLevelUpEvent(event: LevelUpEvent) {
-        notify(
-            userId = event.userId,
-            type = PreferenceType.GAME,
-            text = messages.get("notification.level-up", event.level)
-        )
-    }
+    fun levelUp(userId: ObjectId, level: Int) =
+        notify(userId, PreferenceType.GAME, messages.get("notification.level-up", level))
 
-    @EventListener
-    fun onItemAcquiredEvent(event: ItemPickupEvent) {
-        notify(
-            userId = event.userId,
-            type = PreferenceType.GAME,
-            text = messages.get("notification.item-acquired", event.itemName)
-        )
-    }
+    fun itemAcquired(userId: ObjectId, itemName: String) =
+        notify(userId, PreferenceType.GAME, messages.get("notification.item-acquired", itemName))
 
-    @EventListener
-    fun onChallengeCompletedEvent(event: ChallengeCompletedEvent) {
-        notify(
-            userId = event.userId,
-            type = PreferenceType.GAME,
-            text = messages.get("notification.challenge-complete", event.challengeName)
-        )
-    }
+    fun challengeCompleted(userId: ObjectId, challengeName: String) =
+        notify(userId, PreferenceType.GAME, messages.get("notification.challenge-complete", challengeName))
 
-    @EventListener
-    fun onFriendRequestEvent(event: FriendRequestEvent) {
-        notify(
-            userId = event.userId,
-            type = PreferenceType.SOCIAL,
-            text = messages.get("notification.friend-request", event.friendUsername)
-        )
-    }
+    fun friendRequest(userId: ObjectId, friendUsername: String) =
+        notify(userId, PreferenceType.SOCIAL, messages.get("notification.friend-request", friendUsername))
 
-    @EventListener
-    fun onFriendAcceptedEvent(event: FriendAcceptedEvent) {
-        notify(
-            userId = event.userId,
-            type = PreferenceType.SOCIAL,
-            text = messages.get("notification.friend-accepted", event.friendUsername)
-        )
-    }
+    fun friendAccepted(userId: ObjectId, friendUsername: String) =
+        notify(userId, PreferenceType.SOCIAL, messages.get("notification.friend-accepted", friendUsername))
 
-    @EventListener
-    fun onNewFollower(event: NewFollowerEvent) {
-        notify(
-            userId = event.userId,
-            type = PreferenceType.SOCIAL,
-            text = messages.get("notification.new-follower", event.followerUsername)
-        )
-    }
+    fun newFollower(userId: ObjectId, followerUsername: String) =
+        notify(userId, PreferenceType.SOCIAL, messages.get("notification.new-follower", followerUsername))
 }
